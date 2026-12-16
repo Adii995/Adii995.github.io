@@ -1,0 +1,206 @@
+/* ===== Motion layer 3 ===== */
+
+/* 1. Request flow pipeline */
+.mx3-flow {
+    max-width: var(--container);
+    width: 90%;
+    margin: 0 auto;
+    padding: 20px 0 0
+}
+
+.mx3-flow p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 28px
+}
+
+.mx3-track {
+    position: relative;
+    display: grid;
+    grid-template-columns:repeat(5, 1fr);
+    gap: 28px
+}
+
+.mx3-track::before {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 50%;
+    height: 1px;
+    background: var(--line)
+}
+
+.mx3-node {
+    position: relative;
+    text-align: center;
+    padding: 18px 8px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    transition: border-color .3s, box-shadow .3s, translate .3s
+}
+
+.mx3-node b {
+    display: block;
+    font: 700 13px var(--display)
+}
+
+.mx3-node small {
+    font: 10px ui-monospace, monospace;
+    color: var(--muted)
+}
+
+.mx3-node.on {
+    border-color: var(--accent);
+    box-shadow: 0 0 30px rgba(142, 212, 184, .25);
+    translate: 0 -6px
+}
+
+.mx3-status {
+    margin-top: 18px;
+    font: 11px ui-monospace, monospace;
+    color: #8ed4b8;
+    text-align: center;
+    min-height: 18px
+}
+
+/* 2. Back to top with progress ring */
+.mx3-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 45;
+    width: 50px;
+    height: 50px;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--text);
+    background: conic-gradient(var(--accent) var(--p, 0%), rgba(255, 255, 255, .12) 0);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 16px;
+    transition: .3s
+}
+
+.mx3-top::before {
+    content: "↑";
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    font-size: 17px
+}
+
+.mx3-top.show {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0
+}
+
+/* 3. Command menu */
+.mx3-open {
+    position: fixed;
+    left: 22px;
+    bottom: 22px;
+    z-index: 45;
+    padding: 9px 13px;
+    font: 600 11px ui-monospace, monospace;
+    color: var(--accent);
+    background: rgba(11, 13, 18, .9);
+    border: 1px solid rgba(185, 228, 210, .3);
+    border-radius: 6px;
+    cursor: pointer
+}
+
+.mx3-menu {
+    position: fixed;
+    inset: 0;
+    margin: 14vh auto auto;
+    width: min(440px, 90vw);
+    padding: 8px;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid rgba(185, 228, 210, .3);
+    border-radius: 12px;
+    box-shadow: 0 30px 80px #000a
+}
+
+.mx3-menu::backdrop {
+    background: rgba(5, 7, 11, .7);
+    backdrop-filter: blur(6px)
+}
+
+.mx3-menu[open] {
+    animation: mx3-pop .3s cubic-bezier(.2, .9, .3, 1.3)
+}
+
+.mx3-menu p {
+    padding: 8px 12px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted)
+}
+
+.mx3-menu button {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 11px 12px;
+    color: var(--text);
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left
+}
+
+.mx3-menu button:hover, .mx3-menu button:focus-visible {
+    background: rgba(185, 228, 210, .1);
+    color: var(--accent);
+    outline: 0
+}
+
+@keyframes mx3-pop {
+    from {
+        opacity: 0;
+        translate: 0 -18px;
+        scale: .95
+    }
+}
+
+@media (max-width: 700px) {
+    .mx3-track {
+        grid-template-columns:1fr;
+        gap: 12px
+    }
+
+    .mx3-track::before {
+        display: none
+    }
+
+    .mx3-open {
+        left: 14px;
+        bottom: 14px
+    }
+
+    .mx3-top {
+        right: 14px;
+        bottom: 14px
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mx3-menu[open] {
+        animation: none
+    }
+
+    .mx3-node, .mx3-top {
+        transition: none
+    }
+}
